@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btd-ptbr"
+version = "1.0.0"
+description = "Back to the Dawn pt-BR translation builder"
+requires-python = ">=3.10"
+dependencies = ["UnityPy>=1.25,<2"]
+
+[project.scripts]
+btd-ptbr = "btdawn_ptbr.cli:main"
+
+[tool.setuptools]
+packages = ["btdawn_ptbr"]
