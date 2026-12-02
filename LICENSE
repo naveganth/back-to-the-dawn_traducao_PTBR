@@ -24,7 +24,11 @@ SOFTWARE.
 
 The MIT license applies to the tooling and documentation in this repository.
 
-The Portuguese translation strings in data/ are derived from the legacy fan
-translation and remain the work of their original authors. Back to the Dawn
-and its game assets are copyright Metal Head Games. This project is not
-affiliated with or endorsed by Metal Head Games.
+The Portuguese translation strings in data/ are the work of the TRADUÇÕESPKG
+team. Back to the Dawn and its game assets are copyright Metal Head Games.
+This project is not affiliated with or endorsed by Metal Head Games.
+
+The resources.assets file offered in the release is the game's own data file
+with the translation applied. It is provided only as a convenience for people
+who own the game and prefer not to run the Python tooling. It is not covered by
+the MIT license.

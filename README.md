@@ -1,21 +1,19 @@
-# Back to the Dawn — Tradução PT-BR
+# Back to the Dawn: Tradução PT-BR
 
 Patch de tradução para **Back to the Dawn**, reconstruído a partir do arquivo
 do próprio jogo.
 
-Ele **não** distribui arquivos do jogo. O instalador lê o `resources.assets`
-da sua instalação, substitui apenas os textos em inglês pelas strings
-portuguesas de `data/pt-BR.json` e grava um novo arquivo. Modelos, texturas,
-áudios, IDs de objetos e dados de cena continuam exatamente como vieram no jogo.
+A tradução original foi feita pela equipe **TRADUÇÕESPKG**. Este projeto apenas
+transporta as strings dessa tradução para a versão atual do jogo e corrige o mod
+antigo que travava depois da atualização de dezembro de 2026.
 
-Esta é a correção para o mod antigo que travava o jogo depois da atualização de
-dezembro de 2026: o mod antigo era um `resources.assets` completo de uma versão
-antiga, enquanto este projeto aplica somente os textos sobre a versão atual.
+Existem duas formas de instalar: o instalador automático ou o arquivo pronto
+para arrastar e soltar. As duas estão na
+[página de releases](https://github.com/naveganth/back-to-the-dawn_PTBR/releases/latest).
 
-## Instalação fácil (release)
+## Opção 1: instalador automático
 
-1. Baixe **`BTDAWN-PTBR.exe`** na
-   [página de releases](https://github.com/naveganth/back-to-the-dawn_PTBR/releases/latest).
+1. Baixe **`BTDAWN-PTBR.exe`** na página de releases.
 2. Feche o **Back to the Dawn**.
 3. Execute o `BTDAWN-PTBR.exe`.
 4. O instalador encontra a pasta do jogo no Steam automaticamente. Se não
@@ -23,33 +21,65 @@ antiga, enquanto este projeto aplica somente os textos sobre a versão atual.
 5. Digite `S` e pressione Enter.
 6. Abra o jogo e escolha **English** para ler em português.
 
-O instalador cria um backup do arquivo original antes de substituir. Se o
-Windows mostrar o aviso do SmartScreen, clique em **Mais informações** →
-**Executar assim mesmo** (o executável não tem assinatura digital).
+O instalador cria um backup do arquivo original antes de substituir. Ele lê o
+`resources.assets` da sua instalação, aplica as strings de `data/pt-BR.json` e
+confere o resultado antes de gravar.
 
-Para restaurar o original, copie o backup sobre o arquivo do jogo:
+O executável não tem assinatura digital. Se o Windows mostrar o aviso do
+SmartScreen, clique em **Mais informações** e depois em **Executar assim
+mesmo**.
+
+## Opção 2: arrastar e soltar
+
+1. Baixe **`resources.assets`** na página de releases (cerca de 464 MB).
+2. Feche o **Back to the Dawn**.
+3. Abra a pasta do jogo. O caminho padrão é:
+
+   ```text
+   C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data
+   ```
+
+4. Renomeie o `resources.assets` que já está lá para
+   `resources.assets.original`. Isso é o seu backup.
+5. Arraste o `resources.assets` baixado para dentro dessa pasta e confirme a
+   substituição.
+6. Abra o jogo e escolha **English** para ler em português.
+
+Para desfazer, apague o arquivo traduzido e renomeie `resources.assets.original`
+de volta para `resources.assets`. O **Verificar integridade dos arquivos** da
+Steam também restaura o original.
+
+Cada release inclui o arquivo `resources.assets.sha256`. Para conferir o
+download no PowerShell:
 
 ```powershell
-Copy-Item "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets.vanilla-backup" "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets" -Force
+Get-FileHash .\resources.assets -Algorithm SHA256
 ```
 
-O **Verificar integridade dos arquivos** da Steam também restaura o original.
+O hash precisa bater com o conteúdo do arquivo `.sha256`.
 
 ## Status da tradução
 
 | | |
 | --- | ---: |
-| Arquivos de idioma traduzidos | 166 |
+| Arquivos de idioma | 166 |
 | Entradas nesses arquivos | 62.734 |
 | Traduzidas | 56.525 |
-| Sem tradução | 6.209 |
-| Cobertura | **90,1%** |
+| Textos que ainda faltam | 1.190 |
+| Cobertura do texto | **97,9%** |
+| Emotes, pontuação e vazios (não precisam de tradução) | 5.019 |
 
-Linhas sem tradução continuam em inglês. Das 6.209 entradas vazias, **1.190
-têm palavras** (diálogos, textos de interface, nomes); as outras 4.461 são
-placeholders de emoção como `{think1}`, e 558 são apenas pontuação ou espaços.
-Veja [`MISSING.md`](MISSING.md) para a lista por arquivo, exemplos e o relatório
-completo em [`reports/missing.json`](reports/missing.json).
+Emotes são códigos como `{think1}` e `{happy1}`. O jogo os usa para mudar a
+expressão do personagem, então eles não são frases e não entram na conta de
+tradução. O mesmo vale para linhas que têm apenas pontuação ou espaços.
+
+Das 1.190 linhas de texto que faltam, muitas são nomes: `goodjob` tem 395
+nomes de créditos e apoiadores, `npc_name` tem 114 nomes de personagens e
+`prisoner_name` tem 49. O resto são falas curtas, rótulos de interface, itens e
+habilidades. Veja [`MISSING.md`](MISSING.md) para a lista por arquivo, exemplos
+e o relatório completo em [`reports/missing.json`](reports/missing.json).
+
+Linhas sem tradução continuam em inglês.
 
 ## Requisitos (para usar pelo código-fonte)
 
@@ -88,9 +118,7 @@ py -m btdawn_ptbr install --game-dir "C:\Program Files (x86)\Steam\steamapps\com
 ```
 
 O `install` copia o original para `resources.assets.vanilla-backup` na primeira
-vez e coloca o arquivo traduzido no lugar. No jogo, escolha **English** para ler
-em português: a tradução ocupa os espaços do idioma inglês, igual ao patch
-original.
+vez e coloca o arquivo traduzido no lugar.
 
 Também é possível usar o instalador amigável sem gerar o executável:
 
@@ -154,6 +182,10 @@ O `data/pt-BR.json` é indexado por arquivo e ID de entrada, então ele sobreviv
 a mudanças de layout entre versões do jogo. IDs novos simplesmente continuam em
 inglês até alguém adicionar a tradução.
 
+O arquivo pronto do release é gerado por esse mesmo processo: são 992.263
+objetos preservados com os mesmos IDs do original, e todo objeto fora dos 166
+TextAssets traduzidos é idêntico byte a byte.
+
 ## Como contribuir com traduções
 
 Adicione o ID que falta no arquivo correspondente em `data/pt-BR.json`:
@@ -166,19 +198,26 @@ Adicione o ID que falta no arquivo correspondente em `data/pt-BR.json`:
 
 Depois rode o build e o `report` de novo. O `MISSING.md` e o
 `reports/missing.json` são gerados a partir dos arquivos do jogo, então eles
-sempre mostram as lacunas atuais.
+sempre mostram as lacunas atuais. Para regerar o `MISSING.md`:
+
+```powershell
+py tools\render_missing.py
+```
 
 ## Aviso sobre IA
 
 As ferramentas e a documentação foram escritas com um assistente de IA. As
 strings da tradução **não** foram traduzidas por máquina neste projeto: elas
-vêm do arquivo da tradução antiga feita por fãs. Detalhes arquivo por arquivo:
+vêm da tradução feita pela equipe TRADUÇÕESPKG. Detalhes arquivo por arquivo:
 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md).
 
 ## Créditos e legal
 
+- Tradução em português: equipe **TRADUÇÕESPKG**.
 - Jogo e assets: © Metal Head Games.
-- Strings em português: os autores da tradução antiga feita por fãs.
-- Este projeto é não oficial e não tem vínculo com a Metal Head Games. Ele não
-  contém assets do jogo, apenas textos de tradução e ferramentas. Veja
-  [`LICENSE`](LICENSE).
+- Este projeto é não oficial e não tem vínculo com a Metal Head Games.
+
+O código e o catálogo deste repositório não incluem assets do jogo. O arquivo
+`resources.assets` do release é o arquivo da sua própria instalação com os
+textos trocados, oferecido como conveniência para quem não quer usar Python.
+Baixe apenas se você possui uma cópia legítima do jogo. Veja [`LICENSE`](LICENSE).
