@@ -9,6 +9,8 @@ usually means the legacy fan translation left that line in English.
 
 from __future__ import annotations
 
+import re
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,6 +20,19 @@ from .resources import load_language_assets
 from .textassets import entry_value
 
 SCHEMA = 1
+PLACEHOLDER_RE = re.compile(r"(?:\{[^{}]*\}\s*)+")
+
+
+def missing_kind(text: str) -> str:
+    """Classify a missing entry so reports do not count emotes as prose."""
+    stripped = text.strip()
+    if not stripped:
+        return "empty"
+    if PLACEHOLDER_RE.fullmatch(stripped):
+        return "placeholder"
+    if not re.search(r"[^\W\d_]", stripped, re.UNICODE):
+        return "punctuation"
+    return "text"
 
 
 def build_report(
@@ -40,7 +55,7 @@ def build_report(
 
     for name, _obj, _data, entries in items:
         translations = catalog.get(name, {})
-        total = translated = 0
+        total = translated = with_text = 0
         for entry in entries:
             if "ID" not in entry:
                 continue
@@ -58,11 +73,15 @@ def build_report(
                 reason = "same-as-english"
             else:
                 reason = "no-translation"
+            kind = missing_kind(english)
+            if kind == "text":
+                with_text += 1
             missing.append(
                 {
                     "asset": name,
                     "id": entry_id,
                     "reason": reason,
+                    "kind": kind,
                     "english": english,
                 }
             )
@@ -74,6 +93,7 @@ def build_report(
                     "entries": total,
                     "translated": translated,
                     "missing": total - translated,
+                    "with_text": with_text,
                     "coverage": round(translated / total, 4),
                 }
             )
@@ -88,6 +108,7 @@ def build_report(
     totals["coverage"] = (
         round(totals["translated"] / totals["entries"], 4) if totals["entries"] else 0.0
     )
+    totals["kinds"] = dict(sorted(Counter(item["kind"] for item in missing).items()))
 
     report: dict[str, Any] = {
         "schema": SCHEMA,
