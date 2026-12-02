@@ -14,7 +14,7 @@ from typing import Any
 
 from .catalog import load_catalog
 from .resources import load_language_assets
-from .textassets import data_entries, entry_value, format_data_text
+from .textassets import close_environment, data_entries, entry_value, format_data_text
 
 
 def _set_entry_value(entry: dict[str, Any], text: str) -> bool:
@@ -85,7 +85,10 @@ def build_resources(
     if output.exists():
         output.unlink()
 
-    env.save(out_path=str(out_dir))
+    try:
+        env.save(out_path=str(out_dir))
+    finally:
+        close_environment(env)
 
     return {
         "output": str(output),
@@ -148,6 +151,8 @@ def verify_output(
             checked += 1
             if value is None or value[1] != expected:
                 problems.append(f"{name}:{entry_id}")
+
+    close_environment(env)
 
     return {
         "output": str(output),

@@ -43,6 +43,17 @@ def read_text_assets(path: str | Path) -> dict[int, TextAssetRecord]:
     return result
 
 
+def close_environment(env) -> None:
+    """Release UnityPy's file handles, especially on Windows."""
+    for serialized in env.files.values():
+        reader = getattr(serialized, "reader", None)
+        if reader is not None:
+            try:
+                reader.dispose()
+            except Exception:
+                pass
+
+
 def parse_json_text(text: str) -> Any:
     raw = text[1:] if text.startswith(BOM) else text
     return json.loads(raw)
