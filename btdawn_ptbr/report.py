@@ -5,6 +5,11 @@ AI-ASSISTED TOOLING: written with an AI coding assistant.
 A string counts as missing when the catalog has no entry for its ID, or when
 the catalog value is identical to the current English text. The second case
 usually means the legacy fan translation left that line in English.
+
+Not every gap needs work. Entries that are only emote codes such as {think1}
+or {happy1} are read by the game as expressions, not as prose. Punctuation and
+blank strings are also intentional. Only entries classified as "text" count as
+needing a translation.
 """
 
 from __future__ import annotations
@@ -19,8 +24,8 @@ from .catalog import load_catalog
 from .resources import load_language_assets
 from .textassets import entry_value
 
-SCHEMA = 1
-PLACEHOLDER_RE = re.compile(r"(?:\{[^{}]*\}\s*)+")
+SCHEMA = 2
+EMOTE_RE = re.compile(r"(?:\{[^{}]*\}\s*)+")
 
 
 def missing_kind(text: str) -> str:
@@ -28,8 +33,8 @@ def missing_kind(text: str) -> str:
     stripped = text.strip()
     if not stripped:
         return "empty"
-    if PLACEHOLDER_RE.fullmatch(stripped):
-        return "placeholder"
+    if EMOTE_RE.fullmatch(stripped):
+        return "emote"
     if not re.search(r"[^\W\d_]", stripped, re.UNICODE):
         return "punctuation"
     return "text"
@@ -56,6 +61,7 @@ def build_report(
     for name, _obj, _data, entries in items:
         translations = catalog.get(name, {})
         total = translated = with_text = 0
+        translatable = translated_text = 0
         for entry in entries:
             if "ID" not in entry:
                 continue
@@ -65,15 +71,19 @@ def build_report(
             entry_id = str(entry["ID"])
             _field, english = value
             total += 1
+            kind = missing_kind(english)
+            if kind == "text":
+                translatable += 1
             text = translations.get(entry_id)
             if text is not None and text != english:
                 translated += 1
+                if kind == "text":
+                    translated_text += 1
                 continue
             if text is not None and text == english:
                 reason = "same-as-english"
             else:
                 reason = "no-translation"
-            kind = missing_kind(english)
             if kind == "text":
                 with_text += 1
             missing.append(
@@ -94,7 +104,12 @@ def build_report(
                     "translated": translated,
                     "missing": total - translated,
                     "with_text": with_text,
+                    "translatable": translatable,
+                    "translated_text": translated_text,
                     "coverage": round(translated / total, 4),
+                    "text_coverage": (
+                        round(translated_text / translatable, 4) if translatable else 1.0
+                    ),
                 }
             )
 
@@ -104,11 +119,20 @@ def build_report(
         "translated": sum(item["translated"] for item in assets),
         "missing": len(missing),
         "assets": len(assets),
+        "translatable": sum(item["translatable"] for item in assets),
+        "translated_text": sum(item["translated_text"] for item in assets),
     }
     totals["coverage"] = (
         round(totals["translated"] / totals["entries"], 4) if totals["entries"] else 0.0
     )
+    totals["coverage_text"] = (
+        round(totals["translated_text"] / totals["translatable"], 4)
+        if totals["translatable"]
+        else 0.0
+    )
     totals["kinds"] = dict(sorted(Counter(item["kind"] for item in missing).items()))
+    totals["needs_translation"] = totals["kinds"].get("text", 0)
+    totals["no_translation_needed"] = totals["missing"] - totals["needs_translation"]
 
     report: dict[str, Any] = {
         "schema": SCHEMA,
