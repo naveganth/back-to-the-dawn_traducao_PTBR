@@ -1,180 +1,175 @@
 # Missing translations
 
-This file is generated from `reports/missing.json`, which is produced by `python -m btdawn_ptbr report`.
+Generated from `reports/missing.json` by `python -m btdawn_ptbr report`.
 
 ## Summary
 
 - Entries in the 166 English language files: **62,734**
 - Translated entries: **56,525**
-- Missing entries: **6,209**
+- Entries without a translation: **6,209**
 - Coverage: **90.1%**
 
-Every missing entry is `no-translation`: the legacy fan translation has no string with that ID. No entry was dropped for being identical to English.
+Not every empty slot is prose. The missing IDs break down as:
 
-The full list is `reports/missing.json`. Each row has `asset`, `id`, `reason` and `english`, so you can search an ID directly in the catalog or in the game files.
+| Kind | Count | Meaning |
+| --- | ---: | --- |
+| Placeholder | 4,461 | Emote/portrait codes such as `{think1}` or `{happy1}`; no translation needed. |
+| Punctuation | 556 | Strings with no letters, such as `...`, `12:00–13:00`, `♪ ♩ ♫`. |
+| Empty | 2 | Blank or whitespace-only strings. |
+| Words | 1,190 | Strings that contain letters. This is the part that needs review. |
 
-## Assets with missing entries
+Of the 1,190 entries with words, many are names rather than dialogue: `goodjob` holds 395 credits/backer names, `npc_name` 114 character names, `prisoner_name` 49, `role_name` 27, `achievements_name` 24 and `npc_animal_name` 19. The rest are dialogue fragments, UI labels, items and skill names.
 
-| Asset | Entries | Translated | Missing | Coverage |
-| --- | ---: | ---: | ---: | ---: |
-| `action_des` | 7,063 | 6,204 | 859 | 87.8% |
-| `crap_story_des` | 5,677 | 4,958 | 719 | 87.3% |
-| `action2_chapter1_des` | 4,179 | 3,704 | 475 | 88.6% |
-| `goodjob` | 546 | 151 | 395 | 27.7% |
-| `action_chapter3_des` | 2,091 | 1,804 | 287 | 86.3% |
-| `action_chapter2_des` | 2,095 | 1,833 | 262 | 87.5% |
-| `action2_bob_chapter2_des` | 1,746 | 1,538 | 208 | 88.1% |
-| `action_chapter5_des` | 1,313 | 1,126 | 187 | 85.8% |
-| `action2_chapter0_des` | 1,711 | 1,545 | 166 | 90.3% |
-| `prisoner_sp_des` | 1,383 | 1,231 | 152 | 89.0% |
-| `action2_chapter3_des` | 1,228 | 1,077 | 151 | 87.7% |
-| `action_guardlaunge_des` | 992 | 856 | 136 | 86.3% |
-| `introduce_talk` | 737 | 613 | 124 | 83.2% |
-| `action_hairdresser_des` | 637 | 518 | 119 | 81.3% |
-| `action2_guardlaunge_des` | 1,048 | 932 | 116 | 88.9% |
-| `action_chapter4_des` | 1,033 | 918 | 115 | 88.9% |
-| `npc_name` | 127 | 12 | 115 | 9.4% |
-| `action2_hairdresser_des` | 705 | 594 | 111 | 84.3% |
-| `introduce_talk2` | 784 | 677 | 107 | 86.4% |
-| `know_talk_des` | 1,066 | 973 | 93 | 91.3% |
-| `action2_bob_chapter3_des` | 1,331 | 1,243 | 88 | 93.4% |
-| `action_ultimate_fight_des` | 781 | 694 | 87 | 88.9% |
-| `know_talk2_des` | 1,032 | 946 | 86 | 91.7% |
-| `ui_words` | 1,313 | 1,227 | 86 | 93.5% |
-| `action2_bob_chapter4_des` | 802 | 720 | 82 | 89.8% |
-| `action2_bob_chapter5_des` | 512 | 448 | 64 | 87.5% |
-| `action2_ultimate_fight_des` | 682 | 621 | 61 | 91.1% |
-| `action2_chapter2_des` | 583 | 523 | 60 | 89.7% |
-| `prisoner_talk2_des` | 423 | 366 | 57 | 86.5% |
-| `prisoner_name` | 50 | 1 | 49 | 2.0% |
-| `action2_chapter5_des` | 370 | 322 | 48 | 87.0% |
-| `prisoner_talk_des` | 360 | 315 | 45 | 87.5% |
-| `task_des` | 491 | 453 | 38 | 92.3% |
-| `time2_des` | 87 | 51 | 36 | 58.6% |
-| `time_des` | 87 | 51 | 36 | 58.6% |
-| `dream_des` | 286 | 254 | 32 | 88.8% |
-| `tips_des` | 562 | 533 | 29 | 94.8% |
-| `role_name` | 79 | 52 | 27 | 65.8% |
-| `achievements_name` | 46 | 22 | 24 | 47.8% |
-| `tips2_des` | 489 | 466 | 23 | 95.3% |
-| `gm_lang` | 312 | 292 | 20 | 93.6% |
-| `action2_chapter4_des` | 213 | 194 | 19 | 91.1% |
-| `npc_animal_name` | 72 | 53 | 19 | 73.6% |
-| `buff_des` | 157 | 145 | 12 | 92.4% |
-| `crap_des` | 719 | 708 | 11 | 98.5% |
-| `object_name` | 817 | 806 | 11 | 98.7% |
-| `hospital_des` | 78 | 68 | 10 | 87.2% |
-| `skill_name` | 264 | 254 | 10 | 96.2% |
-| `culture_des` | 259 | 250 | 9 | 96.5% |
-| `hi_des` | 535 | 526 | 9 | 98.3% |
-| `action_name` | 3,202 | 3,194 | 8 | 99.8% |
-| `hospital2_des` | 65 | 57 | 8 | 87.7% |
-| `ledger_des` | 64 | 56 | 8 | 87.5% |
-| `match_des` | 32 | 24 | 8 | 75.0% |
-| `culture2_des` | 247 | 240 | 7 | 97.2% |
-| `story_begin_des` | 72 | 65 | 7 | 90.3% |
-| `culture_name` | 51 | 45 | 6 | 88.2% |
-| `item_name` | 406 | 400 | 6 | 98.5% |
-| `roll_call_speech` | 137 | 131 | 6 | 95.6% |
-| `coffee_item` | 12 | 7 | 5 | 58.3% |
-| `notice_des` | 370 | 365 | 5 | 98.7% |
-| `animal_name` | 50 | 46 | 4 | 92.0% |
-| `throw_dice` | 112 | 108 | 4 | 96.4% |
-| `achievements_des` | 46 | 43 | 3 | 93.5% |
-| `fight_buff_name` | 115 | 112 | 3 | 97.4% |
-| `gift` | 1,149 | 1,146 | 3 | 99.7% |
-| `inquire_des` | 32 | 29 | 3 | 90.6% |
-| `npc_job` | 73 | 70 | 3 | 95.9% |
-| `scene_name` | 115 | 112 | 3 | 97.4% |
-| `shop_name` | 20 | 17 | 3 | 85.0% |
-| `background_des` | 353 | 351 | 2 | 99.4% |
-| `buff_tips` | 68 | 66 | 2 | 97.1% |
-| `dice_skill_name` | 172 | 170 | 2 | 98.8% |
-| `film_des_part` | 79 | 77 | 2 | 97.5% |
-| `inquire2_des` | 19 | 17 | 2 | 89.5% |
-| `item_type_name` | 42 | 40 | 2 | 95.2% |
-| `phone_name` | 9 | 7 | 2 | 77.8% |
-| `boxing_arrange` | 36 | 35 | 1 | 97.2% |
-| `cooking_item` | 36 | 35 | 1 | 97.2% |
-| `des_change` | 130 | 129 | 1 | 99.2% |
-| `fight_movement_name` | 76 | 75 | 1 | 98.7% |
-| `fight_talk_des` | 44 | 43 | 1 | 97.7% |
-| `item_title` | 109 | 108 | 1 | 99.1% |
-| `sitcom_name` | 17 | 16 | 1 | 94.1% |
+The full list, including placeholders, is in `reports/missing.json`. Each row has `asset`, `id`, `reason`, `kind` and `english`.
 
-## Samples from the largest gaps
+## Assets with untranslated words
 
-### `action_des` — 859 missing
+Only assets that contain at least one missing string with letters are listed. `Missing` counts all gaps; `With words` is the reviewable part.
 
-- `L_start_tips_10122_1_1` — {clock1}
-- `L_start_tips_10122_2_1` — {clock1}
-- `L_start_tips_10122_3_1` — {clock1}
+| Asset | Entries | Translated | Missing | With words | Coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `goodjob` | 546 | 151 | 395 | 395 | 27.7% |
+| `npc_name` | 127 | 12 | 115 | 114 | 9.4% |
+| `ui_words` | 1,313 | 1,227 | 86 | 81 | 93.5% |
+| `prisoner_name` | 50 | 1 | 49 | 49 | 2.0% |
+| `crap_story_des` | 5,677 | 4,958 | 719 | 48 | 87.3% |
+| `action_chapter5_des` | 1,313 | 1,126 | 187 | 41 | 85.8% |
+| `action_des` | 7,063 | 6,204 | 859 | 35 | 87.8% |
+| `action2_bob_chapter5_des` | 512 | 448 | 64 | 31 | 87.5% |
+| `role_name` | 79 | 52 | 27 | 27 | 65.8% |
+| `achievements_name` | 46 | 22 | 24 | 24 | 47.8% |
+| `npc_animal_name` | 72 | 53 | 19 | 19 | 73.6% |
+| `gm_lang` | 312 | 292 | 20 | 18 | 93.6% |
+| `action_chapter2_des` | 2,095 | 1,833 | 262 | 16 | 87.5% |
+| `action2_chapter1_des` | 4,179 | 3,704 | 475 | 14 | 88.6% |
+| `action_chapter4_des` | 1,033 | 918 | 115 | 14 | 88.9% |
+| `buff_des` | 157 | 145 | 12 | 12 | 92.4% |
+| `action_chapter3_des` | 2,091 | 1,804 | 287 | 11 | 86.3% |
+| `action_ultimate_fight_des` | 781 | 694 | 87 | 11 | 88.9% |
+| `object_name` | 817 | 806 | 11 | 11 | 98.7% |
+| `action2_bob_chapter2_des` | 1,746 | 1,538 | 208 | 10 | 88.1% |
+| `action2_bob_chapter4_des` | 802 | 720 | 82 | 10 | 89.8% |
+| `action2_chapter0_des` | 1,711 | 1,545 | 166 | 10 | 90.3% |
+| `action2_chapter3_des` | 1,228 | 1,077 | 151 | 10 | 87.7% |
+| `skill_name` | 264 | 254 | 10 | 10 | 96.2% |
+| `action2_ultimate_fight_des` | 682 | 621 | 61 | 9 | 91.1% |
+| `action_hairdresser_des` | 637 | 518 | 119 | 9 | 81.3% |
+| `know_talk2_des` | 1,032 | 946 | 86 | 9 | 91.7% |
+| `action2_hairdresser_des` | 705 | 594 | 111 | 8 | 84.3% |
+| `match_des` | 32 | 24 | 8 | 8 | 75.0% |
+| `action2_bob_chapter3_des` | 1,331 | 1,243 | 88 | 7 | 93.4% |
+| `action_name` | 3,202 | 3,194 | 8 | 6 | 99.8% |
+| `culture_name` | 51 | 45 | 6 | 6 | 88.2% |
+| `hi_des` | 535 | 526 | 9 | 6 | 98.3% |
+| `introduce_talk2` | 784 | 677 | 107 | 6 | 86.4% |
+| `item_name` | 406 | 400 | 6 | 6 | 98.5% |
+| `know_talk_des` | 1,066 | 973 | 93 | 6 | 91.3% |
+| `coffee_item` | 12 | 7 | 5 | 5 | 58.3% |
+| `crap_des` | 719 | 708 | 11 | 5 | 98.5% |
+| `action2_guardlaunge_des` | 1,048 | 932 | 116 | 4 | 88.9% |
+| `animal_name` | 50 | 46 | 4 | 4 | 92.0% |
+| `introduce_talk` | 737 | 613 | 124 | 4 | 83.2% |
+| `notice_des` | 370 | 365 | 5 | 4 | 98.7% |
+| `throw_dice` | 112 | 108 | 4 | 4 | 96.4% |
+| `achievements_des` | 46 | 43 | 3 | 3 | 93.5% |
+| `action2_chapter4_des` | 213 | 194 | 19 | 3 | 91.1% |
+| `action_guardlaunge_des` | 992 | 856 | 136 | 3 | 86.3% |
+| `fight_buff_name` | 115 | 112 | 3 | 3 | 97.4% |
+| `gift` | 1,149 | 1,146 | 3 | 3 | 99.7% |
+| `npc_job` | 73 | 70 | 3 | 3 | 95.9% |
+| `scene_name` | 115 | 112 | 3 | 3 | 97.4% |
+| `shop_name` | 20 | 17 | 3 | 3 | 85.0% |
+| `action2_chapter5_des` | 370 | 322 | 48 | 2 | 87.0% |
+| `background_des` | 353 | 351 | 2 | 2 | 99.4% |
+| `buff_tips` | 68 | 66 | 2 | 2 | 97.1% |
+| `dice_skill_name` | 172 | 170 | 2 | 2 | 98.8% |
+| `film_des_part` | 79 | 77 | 2 | 2 | 97.5% |
+| `item_type_name` | 42 | 40 | 2 | 2 | 95.2% |
+| `phone_name` | 9 | 7 | 2 | 2 | 77.8% |
+| `tips_des` | 562 | 533 | 29 | 2 | 94.8% |
+| `boxing_arrange` | 36 | 35 | 1 | 1 | 97.2% |
+| `cooking_item` | 36 | 35 | 1 | 1 | 97.2% |
+| `culture2_des` | 247 | 240 | 7 | 1 | 97.2% |
+| `culture_des` | 259 | 250 | 9 | 1 | 96.5% |
+| `dream_des` | 286 | 254 | 32 | 1 | 88.8% |
+| `item_title` | 109 | 108 | 1 | 1 | 99.1% |
+| `ledger_des` | 64 | 56 | 8 | 1 | 87.5% |
+| `prisoner_sp_des` | 1,383 | 1,231 | 152 | 1 | 89.0% |
+| `prisoner_talk2_des` | 423 | 366 | 57 | 1 | 86.5% |
+| `prisoner_talk_des` | 360 | 315 | 45 | 1 | 87.5% |
+| `sitcom_name` | 17 | 16 | 1 | 1 | 94.1% |
+| `task_des` | 491 | 453 | 38 | 1 | 92.3% |
+| `tips2_des` | 489 | 466 | 23 | 1 | 95.3% |
 
-### `crap_story_des` — 719 missing
+Another 94 assets have only placeholder or punctuation gaps (171 IDs total). They are listed in `reports/missing.json` but need no translation.
 
-- `crap_story_des_1000_4` — {happy1}
-- `crap_story_des_1_8` — {sweat1}
-- `crap_story_des_4_5` — Yacaqu! Shub'th!
+## Samples from the largest word gaps
 
-### `action2_chapter1_des` — 475 missing
-
-- `L_start_tips_10122_1_1` — {clock1}
-- `L_start_tips_10122_2_1` — {clock1}
-- `L_start_tips_10122_3_1` — {clock1}
-
-### `goodjob` — 395 missing
+### `goodjob` — 395 with words
 
 - `work_work_8` — Designer
 - `work_name1` — Hu Tianyu
 - `work_name2` — Zhongcheng Bao
 
-### `action_chapter3_des` — 287 missing
+### `npc_name` — 114 with words
 
-- `L_error_tips_1_210100_1_2` — {down1}
-- `L_error_tips_1_210201_1_2` — {down1}
-- `L_failed_tips_1_210211_1_1` — {exclamation1}
+- `NPC_name_11001` — Bruce
+- `NPC_name_11002` — Billy
+- `NPC_name_11003` — Beth
 
-### `action_chapter2_des` — 262 missing
+### `ui_words` — 81 with words
 
-- `L_start_tips_1_21831_1_12` — {question1}
-- `L_start_tips_1_21831_1_17` — {think1}
-- `L_start_tips_1_21831_1_30` — Hmm...
+- `UI_words_19` — AGI
+- `UI_words_20` — INT
+- `UI_words_29` — Normal
 
-### `action2_bob_chapter2_des` — 208 missing
+### `prisoner_name` — 49 with words
 
-- `L_failed_tips_2_931314_1_3` — {sigh1}
-- `L_failed_tips_1_931315_1_1` — {sigh1}
-- `L_failed_tips_1_931315_2_1` — {sigh1}
+- `prisoner_name_1` — Thomas
+- `prisoner_name_2` — Jumbo
+- `prisoner_name_3` — Jimmy
 
-### `action_chapter5_des` — 187 missing
+### `crap_story_des` — 48 with words
 
-- `L_start_tips_1_680600_1_4` — {smile1}
-- `L_start_tips_1_680703_1_3` — {question1}
-- `L_start_tips_1_680003_1_3` — ...
+- `crap_story_des_4_5` — Yacaqu! Shub'th!
+- `crap_story_des_4_6` — Yacaqu! Shub'th!!!
+- `crap_story_des_216_3` — Yacaqu! Shub'th...
 
-### `action2_chapter0_des` — 166 missing
+### `action_chapter5_des` — 41 with words
 
-- `L_start_tips_1_900001_1_10` — {smile1}
-- `L_start_tips_1_900002_1_17` — ...
-- `L_start_tips_1_910008_1_7` — ...
+- `L_start_tips_1_680710_1_1` — Angelo!
+- `L_start_tips_1_680712_1_3` — Hmm? Heheheheh!
+- `L_start_tips_1_680716_1_1` — Kong!
 
-### `prisoner_sp_des` — 152 missing
+### `action_des` — 35 with words
 
-- `extortion_success_des_1_1_2` — {upset1}
-- `extortion_success_des_2_1_2` — {hate1}
-- `extortion_success_des_3_1_2` — {down1}
+- `L_start_tips_10622_1_2` — Hmm...
+- `L_start_tips_400000_1_1` — {x1}–{x2}
+- `L_start_tips_17000_1_1` — Urgh...
 
-### `action2_chapter3_des` — 151 missing
+### `action2_bob_chapter5_des` — 31 with words
 
-- `L_error_tips_1_210100_1_2` — {think1}
-- `L_failed_tips_1_210211_1_1` — {exclamation1}
-- `L_start_tips_1_210701_1_2` — {think1}
+- `L_start_tips_1_1470001_1_7` — Bob...
+- `L_start_tips_1_1470001_1_27` — Fenra...
+- `L_start_tips_1_1470002_1_4` — Rocky?!
 
-### `action_guardlaunge_des` — 136 missing
+### `role_name` — 27 with words
 
-- `L_start_tips_1_21730_1_6` — {sweat1}
-- `L_start_tips_1_21730_1_12` — {sweat1}
-- `L_start_tips_1_21730_1_20` — {sweat1}
+- `film_des_37_role_1` — Vito
+- `film_des_37_role_2` — Michael
+- `film_des_37_role_3` — Vito
+
+### `achievements_name` — 24 with words
+
+- `achievements_name_101` — ᛏ - Tiwaz
+- `achievements_name_102` — ᚨ - Ansuz
+- `achievements_name_103` — ᚠ - Fehu
+
+## Where this is handled in the code
+
+- `btdawn_ptbr/build.py`, `build_resources()` — if an ID is not in the catalog, the game's English value is kept unchanged.
+- `btdawn_ptbr/report.py`, `build_report()` and `missing_kind()` — find the gaps and separate placeholders from words.
+- `data/pt-BR.json` — the actual translations, keyed by asset and entry ID.
 
 ## How to add a translation
 

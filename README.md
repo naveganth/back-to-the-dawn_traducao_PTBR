@@ -21,9 +21,11 @@ while this project only patches text on top of the current build.
 | Missing | 6,209 |
 | Coverage | **90.1%** |
 
-Missing lines fall back to English. See [`MISSING.md`](MISSING.md) for the
-per-file breakdown, samples and the full machine-readable list in
-[`reports/missing.json`](reports/missing.json).
+Missing lines fall back to English. Of the 6,209 empty slots, **1,190 contain
+words** (dialogue, UI labels, names); the other 4,461 are emote placeholders such
+as `{think1}`, and 558 are punctuation-only or blank. See
+[`MISSING.md`](MISSING.md) for the per-file breakdown, samples and the full
+machine-readable list in [`reports/missing.json`](reports/missing.json).
 
 ## Requirements
 
