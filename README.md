@@ -1,129 +1,162 @@
-# Back to the Dawn — Brazilian Portuguese patch
+# Back to the Dawn — Tradução PT-BR
 
-A small, rebuildable pt-BR translation patch for **Back to the Dawn**.
+Patch de tradução para **Back to the Dawn**, reconstruído a partir do arquivo
+do próprio jogo.
 
-It does **not** ship game files. Instead, it reads the game's own
-`resources.assets`, replaces the English text entries with Portuguese strings
-from `data/pt-BR.json`, and writes a new file. Everything else — models,
-textures, audio, object IDs, scene data — stays exactly as the game shipped it.
+Ele **não** distribui arquivos do jogo. O instalador lê o `resources.assets`
+da sua instalação, substitui apenas os textos em inglês pelas strings
+portuguesas de `data/pt-BR.json` e grava um novo arquivo. Modelos, texturas,
+áudios, IDs de objetos e dados de cena continuam exatamente como vieram no jogo.
 
-This is the fix for the old translation mod that crashed the game after the
-December 2026 update: the old mod was a complete old-build `resources.assets`,
-while this project only patches text on top of the current build.
+Esta é a correção para o mod antigo que travava o jogo depois da atualização de
+dezembro de 2026: o mod antigo era um `resources.assets` completo de uma versão
+antiga, enquanto este projeto aplica somente os textos sobre a versão atual.
 
-## Status
+## Instalação fácil (release)
+
+1. Baixe **`BTDAWN-PTBR.exe`** na
+   [página de releases](https://github.com/naveganth/back-to-the-dawn_PTBR/releases/latest).
+2. Feche o **Back to the Dawn**.
+3. Execute o `BTDAWN-PTBR.exe`.
+4. O instalador encontra a pasta do jogo no Steam automaticamente. Se não
+   encontrar, cole ou arraste a pasta `Back To The Dawn_Data`.
+5. Digite `S` e pressione Enter.
+6. Abra o jogo e escolha **English** para ler em português.
+
+O instalador cria um backup do arquivo original antes de substituir. Se o
+Windows mostrar o aviso do SmartScreen, clique em **Mais informações** →
+**Executar assim mesmo** (o executável não tem assinatura digital).
+
+Para restaurar o original, copie o backup sobre o arquivo do jogo:
+
+```powershell
+Copy-Item "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets.vanilla-backup" "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets" -Force
+```
+
+O **Verificar integridade dos arquivos** da Steam também restaura o original.
+
+## Status da tradução
 
 | | |
 | --- | ---: |
-| Language files patched | 166 |
-| Entries in those files | 62,734 |
-| Translated | 56,525 |
-| Missing | 6,209 |
-| Coverage | **90.1%** |
+| Arquivos de idioma traduzidos | 166 |
+| Entradas nesses arquivos | 62.734 |
+| Traduzidas | 56.525 |
+| Sem tradução | 6.209 |
+| Cobertura | **90,1%** |
 
-Missing lines fall back to English. Of the 6,209 empty slots, **1,190 contain
-words** (dialogue, UI labels, names); the other 4,461 are emote placeholders such
-as `{think1}`, and 558 are punctuation-only or blank. See
-[`MISSING.md`](MISSING.md) for the per-file breakdown, samples and the full
-machine-readable list in [`reports/missing.json`](reports/missing.json).
+Linhas sem tradução continuam em inglês. Das 6.209 entradas vazias, **1.190
+têm palavras** (diálogos, textos de interface, nomes); as outras 4.461 são
+placeholders de emoção como `{think1}`, e 558 são apenas pontuação ou espaços.
+Veja [`MISSING.md`](MISSING.md) para a lista por arquivo, exemplos e o relatório
+completo em [`reports/missing.json`](reports/missing.json).
 
-## Requirements
+## Requisitos (para usar pelo código-fonte)
 
-- Windows (the game is a Windows build)
-- Python 3.10 or newer
+- Windows (o jogo é um build de Windows)
+- Python 3.10 ou mais recente
 - [UnityPy](https://github.com/K0lb3/UnityPy) 1.25.x
 
 ```powershell
 py -m pip install -r requirements.txt
 ```
 
-## Use it
+## Uso pelo código-fonte
 
-Paths below are examples. `--game-dir` is the folder that contains
-`resources.assets` and `globalgamemanagers`, usually:
+O caminho abaixo é um exemplo. `--game-dir` é a pasta que contém
+`resources.assets` e `globalgamemanagers`, normalmente:
 
 ```text
 C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data
 ```
 
-### 1. Build the patched file
+### 1. Gerar o arquivo traduzido
 
 ```powershell
 py -m btdawn_ptbr build --game-dir "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data"
 ```
 
-The result is `out\resources.assets`. The command reloads its own output and
-checks every translated string before finishing.
+O resultado fica em `out\resources.assets`. O comando recarrega o próprio
+arquivo gerado e confere cada string traduzida antes de terminar.
 
-### 2. Install it
+### 2. Instalar
 
-Close the game first.
+Feche o jogo primeiro.
 
 ```powershell
 py -m btdawn_ptbr install --game-dir "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data"
 ```
 
-`install` copies the original to `resources.assets.vanilla-backup` the first
-time, then puts the patched file in place. In game, select **English** to read
-Portuguese: the translation occupies the English language slots, which is how
-the original fan patch worked too.
+O `install` copia o original para `resources.assets.vanilla-backup` na primeira
+vez e coloca o arquivo traduzido no lugar. No jogo, escolha **English** para ler
+em português: a tradução ocupa os espaços do idioma inglês, igual ao patch
+original.
 
-### Restore the original game file
+Também é possível usar o instalador amigável sem gerar o executável:
 
 ```powershell
-Copy-Item "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets.vanilla-backup" "C:\Program Files (x86)\Steam\steamapps\common\MetalHeadGames\Back To The Dawn_Data\resources.assets" -Force
+py installer_main.py
 ```
 
-Steam's **Verify integrity of game files** also restores the original.
+## Regerar depois de uma atualização do jogo
 
-## Rebuild after a game update
-
-Steam replaces `resources.assets` on update, so just run the build again. To
-build from a clean file rather than the currently patched one, point
-`--base-resources` at the vanilla backup:
+A Steam substitui o `resources.assets` quando o jogo atualiza. Basta rodar o
+build de novo. Para gerar a partir de um arquivo limpo em vez do arquivo já
+traduzido, aponte `--base-resources` para o backup:
 
 ```powershell
 py -m btdawn_ptbr build --game-dir "...\Back To The Dawn_Data" --base-resources "...\Back To The Dawn_Data\resources.assets.vanilla-backup"
 ```
 
-Then install again.
+Depois instale novamente.
 
-## Commands
+## Comandos
 
-| Command | What it does |
+| Comando | O que faz |
 | --- | --- |
-| `build` | Apply `data/pt-BR.json` to a game file and write `out\resources.assets` |
-| `install` | Back up the game file and copy the build into the game |
-| `report` | Recompute `reports/missing.json` and print coverage |
-| `extract` | Rebuild `data/pt-BR.json` from a legacy translated `resources.assets` |
+| `build` | Aplica `data/pt-BR.json` e grava `out\resources.assets` |
+| `install` | Faz backup do jogo e copia o build para a pasta do jogo |
+| `report` | Recalcula `reports/missing.json` e mostra a cobertura |
+| `extract` | Reconstrói `data/pt-BR.json` a partir de um mod antigo |
 
-Examples:
+Exemplos:
 
 ```powershell
 py -m btdawn_ptbr report --game-dir "...\Back To The Dawn_Data" --base-resources "...\resources.assets.vanilla-backup"
-py -m btdawn_ptbr extract --legacy "C:\path\to\old\resources.assets" --game-dir "...\Back To The Dawn_Data"
+py -m btdawn_ptbr extract --legacy "C:\caminho\para\resources.assets" --game-dir "...\Back To The Dawn_Data"
 ```
 
-`extract` exists so the catalog can be regenerated. Normal users never need it.
+O `extract` existe para regenerar o catálogo. Quem só quer jogar não precisa
+dele.
 
-## How it works
+## Gerar o executável do release
 
-The current game stores each language as separate TextAssets under paths such
-as `config/language/english/action_des`. The builder:
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build-release.ps1
+```
 
-1. reads `globalgamemanagers` to map those paths to path IDs in `resources.assets`;
-2. loads only the English TextAssets;
-3. replaces the value of each entry whose `ID` exists in the catalog;
-4. leaves every other entry, and every other object, untouched;
-5. saves and reloads the result for a quick verification pass.
+O arquivo final fica em `dist\BTDAWN-PTBR.exe`. O script instala o PyInstaller,
+empacota o catálogo junto e mostra o SHA-256.
 
-`data/pt-BR.json` is keyed by asset and entry ID, so it survives text layout
-changes between game versions. New IDs simply stay in English until someone
-adds them.
+## Como funciona
 
-## Contributing translations
+A versão atual do jogo guarda cada idioma em TextAssets separados, em caminhos
+como `config/language/english/action_des`. O builder:
 
-Add the missing ID under its asset in `data/pt-BR.json`:
+1. lê o `globalgamemanagers` para mapear esses caminhos para os path IDs dentro
+   de `resources.assets`;
+2. carrega somente os TextAssets de inglês;
+3. substitui o valor de cada entrada cujo `ID` existe no catálogo;
+4. mantém intactas todas as outras entradas e todos os outros objetos;
+5. salva e recarrega o resultado para uma verificação rápida.
+
+O `data/pt-BR.json` é indexado por arquivo e ID de entrada, então ele sobrevive
+a mudanças de layout entre versões do jogo. IDs novos simplesmente continuam em
+inglês até alguém adicionar a tradução.
+
+## Como contribuir com traduções
+
+Adicione o ID que falta no arquivo correspondente em `data/pt-BR.json`:
 
 ```json
 "action_des": {
@@ -131,20 +164,21 @@ Add the missing ID under its asset in `data/pt-BR.json`:
 }
 ```
 
-Then rebuild and run `report` again. `MISSING.md` and `reports/missing.json`
-are regenerated from the game files, so they always show the current gaps.
+Depois rode o build e o `report` de novo. O `MISSING.md` e o
+`reports/missing.json` são gerados a partir dos arquivos do jogo, então eles
+sempre mostram as lacunas atuais.
 
-## AI disclosure
+## Aviso sobre IA
 
-The tooling and documentation were written with an AI coding assistant. The
-translation strings were **not** machine-translated by this project: they come
-from the legacy fan translation file. Details, file by file:
+As ferramentas e a documentação foram escritas com um assistente de IA. As
+strings da tradução **não** foram traduzidas por máquina neste projeto: elas
+vêm do arquivo da tradução antiga feita por fãs. Detalhes arquivo por arquivo:
 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md).
 
-## Credits and legal
+## Créditos e legal
 
-- Game and assets: © Metal Head Games.
-- Portuguese strings: the original Back to the Dawn fan translation authors.
-- This project is unofficial and not affiliated with or endorsed by Metal Head
-  Games. It contains no game assets, only translation text and tooling. See
+- Jogo e assets: © Metal Head Games.
+- Strings em português: os autores da tradução antiga feita por fãs.
+- Este projeto é não oficial e não tem vínculo com a Metal Head Games. Ele não
+  contém assets do jogo, apenas textos de tradução e ferramentas. Veja
   [`LICENSE`](LICENSE).

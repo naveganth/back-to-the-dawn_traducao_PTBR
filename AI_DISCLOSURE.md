@@ -1,67 +1,68 @@
-# AI disclosure
+# Aviso sobre IA
 
-This repository separates three things: tooling, documentation and translation
-strings. Only the first two were produced with an AI coding assistant.
+Este repositório separa três coisas: ferramentas, documentação e strings de
+tradução. Apenas as duas primeiras foram produzidas com um assistente de IA.
 
-## Translation strings
+## Strings de tradução
 
-`data/pt-BR.json` contains **56,525 strings taken from the legacy Back to the
-Dawn fan translation**. No string in this repository was machine-translated by
-this project (`ai_translated_strings: 0` in the catalog metadata).
+`data/pt-BR.json` contém **56.525 strings da tradução antiga feita por fãs** de
+Back to the Dawn. Nenhuma string deste repositório foi traduzida por máquina
+neste projeto (`ai_translated_strings: 0` nos metadados do catálogo).
 
-The original fan translation was made by people whose names are not recorded
-in the file that was available for this port. Its provenance before that file
-is unknown. If you are an author of the original translation and want credit or
-removal, open an issue.
+A tradução original foi feita por pessoas cujos nomes não estão registrados no
+arquivo que foi usado neste porte. A procedência anterior a esse arquivo é
+desconhecida. Se você é autor da tradução original e quer crédito ou remoção,
+abra uma issue.
 
-Some entries in the legacy file were already in English. The extractor only
-keeps strings that differ from the current game's English, so those entries
-stay English rather than being counted as translations.
+Algumas entradas do arquivo antigo já estavam em inglês. O extrator só mantém
+strings diferentes do inglês atual do jogo, então essas entradas continuam em
+inglês em vez de serem contadas como traduzidas.
 
-## AI-assisted tooling
+## Ferramentas feitas com IA
 
-These files were written with an AI coding assistant, then reviewed by running
-them against the real game files:
+Estes arquivos foram escritos com um assistente de IA e depois revisados
+executando-os contra os arquivos reais do jogo:
 
-- `btdawn_ptbr/textassets.py` — TextAsset parsing and formatting
-- `btdawn_ptbr/resources.py` — `globalgamemanagers` path resolution
-- `btdawn_ptbr/catalog.py` — catalog load/write
-- `btdawn_ptbr/extract.py` — legacy catalog extraction
-- `btdawn_ptbr/build.py` — apply catalog, save, verify
-- `btdawn_ptbr/report.py` — missing-translation report
-- `btdawn_ptbr/cli.py` and `btdawn_ptbr/__main__.py` — command line
+- `btdawn_ptbr/textassets.py` — leitura e formatação de TextAssets
+- `btdawn_ptbr/resources.py` — resolução de caminhos no `globalgamemanagers`
+- `btdawn_ptbr/catalog.py` — leitura e gravação do catálogo
+- `btdawn_ptbr/extract.py` — extração do catálogo antigo
+- `btdawn_ptbr/build.py` — aplicação do catálogo, gravação e verificação
+- `btdawn_ptbr/report.py` — relatório de traduções faltantes
+- `btdawn_ptbr/cli.py` e `btdawn_ptbr/__main__.py` — linha de comando
+- `btdawn_ptbr/installer.py` e `installer_main.py` — instalador do release
+- `tools/build-release.ps1` — geração do executável
 - `pyproject.toml`, `requirements.txt`, `.gitignore`
 
-Each of those modules carries an `AI-ASSISTED TOOLING` note in its docstring.
+Cada módulo carrega uma nota `AI-ASSISTED TOOLING` na docstring.
 
-## AI-assisted documentation
+## Documentação feita com IA
 
 - `README.md`
 - `AI_DISCLOSURE.md`
-- `MISSING.md` (generated from `reports/missing.json`)
-- The summary fields in `reports/missing.json`
+- `MISSING.md` (gerado a partir de `reports/missing.json`)
+- Os campos de resumo em `reports/missing.json`
 
-## Not AI-generated
+## O que não foi gerado por IA
 
-- `LICENSE` — standard MIT text, plus a scope note.
-- `reports/missing.json` — generated data: IDs and English strings read from
-  the game, plus counts. The text values are game text, not AI text.
+- `LICENSE` — texto padrão da licença MIT, mais a nota de escopo.
+- `reports/missing.json` — dados gerados: IDs e textos em inglês lidos do jogo,
+  mais contagens. Os valores de texto são texto do jogo, não texto de IA.
+- `data/pt-BR.json` — strings da tradução antiga feita por fãs.
 
-## Validation performed
+## Validação realizada
 
-The build was checked against the current Steam game file:
+O build foi conferido contra o arquivo atual da Steam:
 
-- The output keeps all **992,263 objects** and the same object IDs as the
-  original.
-- Every object outside the 166 patched TextAssets is byte-for-byte identical.
-- All 56,525 patched strings read back correctly from the saved file.
-- The game was launched with the patched file; it reached the main window and
-  BepInEx logged no errors.
+- O resultado mantém todos os **992.263 objetos** e os mesmos IDs do original.
+- Todo objeto fora dos 166 TextAssets traduzidos é idêntico byte a byte.
+- Todas as 56.525 strings traduzidas foram lidas de volta corretamente.
+- O jogo foi aberto com o arquivo traduzido; chegou à janela principal e o
+  BepInEx não registrou erros.
+- O instalador `BTDAWN-PTBR.exe` foi executado duas vezes: detectou a pasta do
+  Steam automaticamente, criou o backup na primeira vez, instalou e manteve o
+  mesmo hash do build validado.
 
-The two files in the catalog that differ from an earlier draft are
-`gm_lang_52` and `gm_lang_60`, both blank strings; the current build leaves
-them as a single space. This has no visible effect.
-
-These checks show the file is structurally sound, not that every Portuguese
-line is a perfect translation. Translation quality is the legacy authors'
-work.
+Essas verificações mostram que o arquivo é estruturalmente sólido, não que cada
+linha em português seja uma tradução perfeita. A qualidade do texto é o trabalho
+dos autores originais.
