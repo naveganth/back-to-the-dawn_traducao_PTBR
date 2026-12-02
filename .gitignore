@@ -6,6 +6,7 @@ resources.assets
 *.resource
 *.vanilla-backup
 *.bak
+*.spec
 
 # Python
 __pycache__/
