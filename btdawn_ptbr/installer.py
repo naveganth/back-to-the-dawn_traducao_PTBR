@@ -214,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print("=" * 58)
     print("  Back to the Dawn - Traducao PT-BR")
+    print("  Traducao por TRADUCOESPKG")
     print("=" * 58)
 
     initial = None
